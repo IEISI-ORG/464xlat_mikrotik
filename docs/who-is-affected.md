@@ -16,6 +16,8 @@ Reports from MikroTik users on these networks:
 - A Chateau 5G R17 on a T-Mobile US MVNO (Calyx) gives no IPv4 to an average user. Its owner gets by with an L2TP VPN, and notes that the earlier R16 model does get IPv4 on T-Mobile ([post 32](https://forum.mikrotik.com/t/feature-request-464xlat/263487/32), [post 39](https://forum.mikrotik.com/t/feature-request-464xlat/263487/39)).
 - Behind a Chateau 5G R17 ax on Deutsche Telekom 5G SA, IPv4-only devices get no IPv4. Its owner tunnels IPv4 over WireGuard to a rented server ([post 24](https://forum.mikrotik.com/t/feature-request-464xlat/263487/24)).
 
+Three (mobile, UK) is not in the table, because no source found confirms that it runs IPv6-only. Its customers report IPv6 on the three.co.uk APN, and that "It works in 464XLAT mode. You need a compatible device and to not be on an MVNO." ([ISPreview forum, Oct 2025](https://www.ispreview.co.uk/talk/threads/ipv6-roll-out-on-three.43941/post-435926)). A MikroTik owner on Three upgraded to 7.21beta8 "in the hope they might support 464xlat, but no luck there!" ([Nov 2025](https://www.ispreview.co.uk/talk/threads/ipv6-roll-out-on-three.43941/post-440928)).
+
 ## MikroTik hardware and the container workaround
 
 The only way to run a CLAT on RouterOS today is a third-party container, such as [antongrizli/tayga](https://github.com/antongrizli/tayga). The [Container page](https://help.mikrotik.com/docs/display/ROS/Container) says the container package "is compatible with arm, arm64 and x86 architectures". Turning it on needs a device-mode change, confirmed by pressing the reset button. The page recommends an external disk.

@@ -22,6 +22,15 @@ DNS64 alone helps only applications that look up a name and accept an AAAA answe
 
 On a home network those cases are real devices. In the case study behind the figures above, the residual IPv4 included four IPv4-only cameras ([Project IPv6-First](https://medium.com/@terrysweetser_90287/project-ipv6-first-a-case-study-in-achieving-an-80-native-ipv6-soho-network-34cb2912923d)). No DNS change reaches them. A CLAT on the router does, which is why RFC 8585 makes CLAT a MUST for retail CE routers ([requirements C1](requirements.md#clat)).
 
+## Hosts have their own CLAT
+
+> "If you think about it like that, it seems pretty clear that CLAT on the Mikrotik is not useful."
+> candlerb, 23 Jul 2026, ISPreview forum ([post 19](https://www.ispreview.co.uk/talk/threads/ipv6-roll-out-on-three.43941/post-465614))
+
+The same post recommends announcing DHCPv4 option 108 and PREF64 on the LAN, so that "Any client which supports IPv6-mostly can then drop its IPv4 address and use its built-in CLAT instead". RouterOS already does both ([requirements C7 and C8](requirements.md#clat)), and hosts with their own CLAT should use it.
+
+Option 108 does nothing for a device without a CLAT. Under [RFC 8925](https://www.rfc-editor.org/rfc/rfc8925.html), a client that does not ask for the option still gets an IPv4 address, so the router still needs IPv4 to hand out. Behind an IPv6-only WAN it has none unless it runs a CLAT. bert64 made this point in reply: "The purpose of the router acting as CLAT (ie option 2) is to support legacy devices that don't support native v6-mostly operation." ([post 20](https://www.ispreview.co.uk/talk/threads/ipv6-roll-out-on-three.43941/post-466172)). The four IPv4-only cameras in the case study above are such devices.
+
 ## Containers already do this
 
 A Tayga container gives RouterOS NAT64, and a community fork adds CLAT ([sirbryan, post 14](https://forum.mikrotik.com/t/feature-request-464xlat/263487/14)). The work is useful, and it shows demand. It cannot stand in for a native feature:
