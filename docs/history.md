@@ -33,6 +33,7 @@ Requests for IPv4 and IPv6 translation in RouterOS go back to 2010. This timelin
 - **Sep to Nov 2026.** A Tayga-based CLAT container for the Chateau 5G ax appears ([antongrizli/tayga](https://github.com/antongrizli/tayga)).
 - **22 Oct 2026.** RouterOS 7.25 adds "ipv6-only-preferred parameter to respect option 108" to the DHCPv4 server ([changelog](https://upgrade.mikrotik.com/routeros/7.25/CHANGELOG)).
 - **2 Nov 2026.** In thread 263487, an ISP that uses MikroTik CPEs says it will open a support ticket for CLAT ([post 42](https://forum.mikrotik.com/t/feature-request-464xlat/263487/42)), and another user notes 15 months without a reply from MikroTik ([page 3](https://forum.mikrotik.com/t/feature-request-464xlat/263487?page=3)).
+- **5 Dec 2026.** An ISP whose network runs on hAP mini and hAP ac CPEs files support ticket SUP-229689 from the [ticket template](../TICKET-TEMPLATE.md), asking for both a CLAT and a PLAT. It posts a screenshot of the ticket in thread 263487 and says colleagues will file tickets too ([post 58](https://forum.mikrotik.com/t/feature-request-464xlat/263487/58), [post 59](https://forum.mikrotik.com/t/feature-request-464xlat/263487/59)).
 
 ## Status on 8 November 2026
 
