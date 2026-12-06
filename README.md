@@ -4,9 +4,9 @@ I am asking MikroTik to add two features to RouterOS. They have different users 
 
 ## 1. A CLAT on CPEs
 
-Behind an IPv6-only WAN, IPv4-only devices get no IPv4 unless the router translates for them, and RouterOS cannot. T-Mobile US, Telstra mobile, Deutsche Telekom 5G SA and EE run IPv6-only with 464XLAT today, and Chateau owners on T-Mobile US and Deutsche Telekom networks report the problem ([who is affected](docs/who-is-affected.md)). Containers do not run on MIPS or TILE models.
+Behind an IPv6-only WAN, IPv4-only devices get no IPv4 unless the router translates for them, and RouterOS cannot. T-Mobile US, Deutsche Telekom 5G SA and EE run IPv6-only with 464XLAT today, Telstra runs its handsets and tablets IPv6-only, and Chateau owners on T-Mobile US and Deutsche Telekom networks report the problem ([who is affected](docs/who-is-affected.md)). Containers do not run on MIPS or TILE models.
 
-[RFC 8585](https://www.rfc-editor.org/rfc/rfc8585.html#section-3.2.1) says a CE router for the retail market MUST support CLAT. [draft-ietf-v6ops-claton](https://datatracker.ietf.org/doc/draft-ietf-v6ops-claton/), in the RFC Editor queue on 8 November 2026, specifies how a CLAT behaves.
+[RFC 8585](https://www.rfc-editor.org/rfc/rfc8585.html#section-3.2.1) says a CE router for the retail market MUST support CLAT. [draft-ietf-v6ops-claton](https://datatracker.ietf.org/doc/draft-ietf-v6ops-claton/), in the RFC Editor queue on 6 December 2026, specifies how a CLAT behaves.
 
 ## 2. A PLAT (stateful NAT64)
 

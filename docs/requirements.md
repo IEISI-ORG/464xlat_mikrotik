@@ -1,10 +1,10 @@
-# 464XLAT requirements and RouterOS 7.25.1
+# 464XLAT requirements and RouterOS 7.25.2
 
 This table lists what the standards ask of a router that provides IPv4 over an IPv6-only network, and what RouterOS does today.
 
-RouterOS version: 7.25.1, the stable release as of 8 November 2026.
+RouterOS version: 7.25.2, the stable release as of 6 December 2026.
 
-Method: every RouterOS changelog from 7.1 to 7.26beta5 (305 files, including betas and release candidates) was fetched from `upgrade.mikrotik.com/routeros/<version>/CHANGELOG` and searched for NAT64, CLAT, 464XLAT, PREF64, DNS64, DNSSEC, PCP, DS-Lite, MAP-E, MAP-T and option 108. The [MikroTik help pages](https://help.mikrotik.com/docs/display/ROS/RouterOS) for IPv6 Neighbor Discovery, DNS, DHCP and Container were read for the same terms.
+Method: every RouterOS changelog from 7.1 to 7.26beta8 (308 files, including betas and release candidates; 7.25.2, 7.26beta7 and 7.26beta8 were added on 6 December 2026) was fetched from `upgrade.mikrotik.com/routeros/<version>/CHANGELOG` and searched for NAT64, CLAT, 464XLAT, PREF64, DNS64, DNSSEC, PCP, DS-Lite, MAP-E, MAP-T and option 108. The [MikroTik help pages](https://help.mikrotik.com/docs/display/ROS/RouterOS) for IPv6 Neighbor Discovery, DNS, DHCP and Container were read for the same terms on 8 November 2026.
 
 Status words:
 
@@ -15,7 +15,7 @@ Status words:
 
 Sources:
 
-- The CLAT rows follow [RFC 8585](https://www.rfc-editor.org/rfc/rfc8585.html) (Informational, May 2019) as amended by [draft-ietf-v6ops-claton-16](https://datatracker.ietf.org/doc/draft-ietf-v6ops-claton/). As of 8 November 2026, that draft is approved by the IESG and in the RFC Editor queue as a Proposed Standard.
+- The CLAT rows follow [RFC 8585](https://www.rfc-editor.org/rfc/rfc8585.html) (Informational, May 2019) as amended by [draft-ietf-v6ops-claton-16](https://datatracker.ietf.org/doc/draft-ietf-v6ops-claton/). As of 6 December 2026, that draft is approved by the IESG and in the RFC Editor queue as a Proposed Standard (rev 16).
 - Its [section 9.2](https://www.ietf.org/archive/id/draft-ietf-v6ops-claton-16.html#section-9.2) changes 464XLAT-4 and 464XLAT-6 in RFC 8585 and adds 464XLAT-0 and 464XLAT-7.
 - The translation itself is SIIT, [RFC 7915](https://www.rfc-editor.org/rfc/rfc7915.html), which both the CLAT and the PLAT use.
 
@@ -23,7 +23,7 @@ Sources:
 
 RFC 8585 [section 3.2.1](https://www.rfc-editor.org/rfc/rfc8585.html#section-3.2.1) says a CE router for the retail market MUST support CLAT.
 
-| ID | Requirement | Source | RouterOS 7.25.1 | Evidence |
+| ID | Requirement | Source | RouterOS 7.25.2 | Evidence |
 |---|---|---|---|---|
 | C1 | MUST: CLAT, stateless IPv4 to IPv6 translation on the router | [RFC 6877](https://www.rfc-editor.org/rfc/rfc6877.html), [RFC 7915](https://www.rfc-editor.org/rfc/rfc7915.html), [RFC 8585 s3.2.1](https://www.rfc-editor.org/rfc/rfc8585.html#section-3.2.1) | missing | IPv6 NAT exists only within IPv6 ([7.1](https://upgrade.mikrotik.com/routeros/7.1/CHANGELOG), [7.4](https://upgrade.mikrotik.com/routeros/7.4/CHANGELOG)); nothing translates between IPv4 and IPv6 |
 | C2 | 464XLAT-1, MUST: NAT44 the LAN's IPv4 traffic before CLAT translation, unless a dedicated /64 is available | [RFC 8585 s3.2.1](https://www.rfc-editor.org/rfc/rfc8585.html#section-3.2.1) | missing | Depends on C1 |
@@ -40,7 +40,7 @@ RFC 8585 [section 3.2.1](https://www.rfc-editor.org/rfc/rfc8585.html#section-3.2
 
 These rules apply to any node running CLAT, including a router. Sections are from [draft-ietf-v6ops-claton-16](https://www.ietf.org/archive/id/draft-ietf-v6ops-claton-16.html).
 
-| ID | Requirement | Source | RouterOS 7.25.1 | Evidence |
+| ID | Requirement | Source | RouterOS 7.25.2 | Evidence |
 |---|---|---|---|---|
 | N1 | MUST enable CLAT if no non-link-local IPv4 address exists when the NAT64 prefix is discovered, unless configured otherwise; SHOULD do so as soon as a PREF64 option arrives | [claton s4](https://www.ietf.org/archive/id/draft-ietf-v6ops-claton-16.html#section-4) | missing | Depends on C1 and C4 |
 | N2 | MUST disable CLAT when a native IPv4 default gateway appears, unless configured to prefer CLAT. Section 11 describes the same rule as a SHOULD | [claton s5](https://www.ietf.org/archive/id/draft-ietf-v6ops-claton-16.html#section-5), [s11](https://www.ietf.org/archive/id/draft-ietf-v6ops-claton-16.html#section-11) | missing | Depends on C1 |
@@ -53,7 +53,7 @@ These rules apply to any node running CLAT, including a router. Sections are fro
 
 The PLAT is stateful NAT64. It is needed at the provider and, for the [recommended test scenario](test-scenario.md), on the CPE itself.
 
-| ID | Requirement | Source | RouterOS 7.25.1 | Evidence |
+| ID | Requirement | Source | RouterOS 7.25.2 | Evidence |
 |---|---|---|---|---|
 | P1 | Stateful NAT64 for UDP, TCP and ICMP | [RFC 6146 s3.5](https://www.rfc-editor.org/rfc/rfc6146.html#section-3.5), [RFC 7915](https://www.rfc-editor.org/rfc/rfc7915.html) | missing | IPv6 NAT exists only within IPv6 ([7.1](https://upgrade.mikrotik.com/routeros/7.1/CHANGELOG), [7.4](https://upgrade.mikrotik.com/routeros/7.4/CHANGELOG)) |
 | P2 | Hairpinning between two IPv6 hosts behind the same NAT64 | [RFC 6146 s3.8](https://www.rfc-editor.org/rfc/rfc6146.html#section-3.8) | missing | Depends on P1 |
@@ -64,7 +64,7 @@ The PLAT is stateful NAT64. It is needed at the provider and, for the [recommend
 
 DNS64 is optional. Hosts that learn the NAT64 prefix through PREF64 run their own CLAT and do not need synthesised AAAA records.
 
-| ID | Requirement | Source | RouterOS 7.25.1 | Evidence |
+| ID | Requirement | Source | RouterOS 7.25.2 | Evidence |
 |---|---|---|---|---|
 | D1 | Synthesise AAAA records from A records for names that have no AAAA | [RFC 6147 s5.1.7](https://www.rfc-editor.org/rfc/rfc6147.html#section-5.1.7) | missing | No changelog entry; no setting on the [DNS page](https://help.mikrotik.com/docs/display/ROS/DNS) |
 | D2 | RFC rule for a validating DNS64: MUST validate the negative AAAA answer before it synthesises, and MUST return SERVFAIL when validation fails | [RFC 6147 s5.5](https://www.rfc-editor.org/rfc/rfc6147.html#section-5.5) | missing | Depends on D1 |
@@ -76,7 +76,7 @@ RFC 6147 allows a DNS64 that does not validate. This repo asks for more than tha
 
 ## Context: other transition mechanisms
 
-| ID | Requirement | Source | RouterOS 7.25.1 | Evidence |
+| ID | Requirement | Source | RouterOS 7.25.2 | Evidence |
 |---|---|---|---|---|
 | O1 | DS-Lite, lw4o6, MAP-E and MAP-T, with DHCPv6 priority options (TRANS-1) | [RFC 8585 s3.2](https://www.rfc-editor.org/rfc/rfc8585.html#section-3.2) | missing | No changelog names them. DS-Lite and MAP-E can be built by hand from `ipip6` tunnels and NAT rules |
 

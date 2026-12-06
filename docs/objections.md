@@ -9,7 +9,7 @@ These objections have come up in the forum threads. Each is quoted with a link, 
 
 Dual stack is one step on the way to IPv6-only. It still needs an IPv4 address for every customer, so an operator short of addresses ends up running CGNAT anyway. Most mobile devices already sit behind CGNAT, and Starlink charges for a public IPv4 address ([Amm0, post 23](https://forum.mikrotik.com/t/feature-request-464xlat/263487/23)).
 
-Large networks have already moved past dual stack: T-Mobile US, Telstra mobile, Deutsche Telekom 5G SA and EE run IPv6-only with 464XLAT ([who is affected](who-is-affected.md)).
+Large networks have already moved past dual stack: T-Mobile US, Deutsche Telekom 5G SA and EE run IPv6-only with 464XLAT, and Telstra runs its handsets and tablets IPv6-only ([who is affected](who-is-affected.md)).
 
 Geoff Huston describes the result. Networks see no clear gain from running dual stack, so each waits for the others, and "there is no common sense of urgency" ([APNIC blog, Oct 2024](https://blog.apnic.net/2024/10/22/the-ipv6-transition/)). A home network on a dual-stack MikroTik shows how far IPv6 alone can go. It carries "just about 80% of traffic" as native IPv6 on average, up from 67%, with peaks beyond 90%. The remainder is "four cameras and a caching proxy", and excluding that floor the ratio holds above 90% ([Setting Up Akvorado, Six Months On](https://medium.com/@terrysweetser_90287/setting-up-akvorado-six-months-on-4565b46dfc84)). The remaining IPv4 needs a CLAT to move, and RouterOS has none.
 
@@ -35,7 +35,7 @@ Option 108 does nothing for a device without a CLAT. Under [RFC 8925](https://ww
 
 A Tayga container gives RouterOS NAT64, and a community fork adds CLAT ([sirbryan, post 14](https://forum.mikrotik.com/t/feature-request-464xlat/263487/14)). The work is useful, and it shows demand. It cannot stand in for a native feature:
 
-- Containers run only on ARM, ARM64 and x86. The hEX, hAP ac lite, LtAP and wAP LTE are MIPS and cannot run them ([who is affected](who-is-affected.md#mikrotik-hardware-and-the-container-workaround)).
+- Containers run only on ARM, ARM64 and x86. The hEX (RB750Gr3), hAP ac lite, LtAP and wAP LTE are MIPS and cannot run them ([who is affected](who-is-affected.md#mikrotik-hardware-and-the-container-workaround)).
 - Turning containers on needs a device-mode change confirmed with physical access, and MikroTik recommends an external disk ([Container page](https://help.mikrotik.com/docs/display/ROS/Container)).
 - Packets pass through RouterOS twice and packet marks are lost ([Tayga maintainer, post 1](https://forum.mikrotik.com/t/tayga-nat64-official-support-for-routeros/267504/1)).
 - One user reports about 250 Mbit/s on an RB5009 with a 910 Mbit/s WAN ([post 9](https://forum.mikrotik.com/t/tayga-nat64-official-support-for-routeros/267504/9)).
@@ -56,7 +56,7 @@ The PLAT is stateful NAT64 ([RFC 6146](https://www.rfc-editor.org/rfc/rfc6146.ht
 
 The CLAT is the part only the CPE can provide, and it is the most urgent. A PLAT in RouterOS matters in two places.
 
-The first is the CPE itself. With a PLAT on the CPE and a public IPv4 address on the WAN, anyone can run an IPv6-mostly LAN today, without waiting for an ISP ([test scenario](test-scenario.md)).
+The first is the CPE itself. With a PLAT on the CPE and a public IPv4 address on the WAN, anyone could run an IPv6-mostly LAN without waiting for an ISP ([test scenario](test-scenario.md)). RouterOS has no PLAT yet, so this test cannot run today.
 
 The second is ISPs that already run MikroTik routers. Leaving the PLAT to other gear assumes, in Amm0's words, "that an ISP does not want to use a MikroTik routers, only their CPEs" ([post 49](https://forum.mikrotik.com/t/feature-request-464xlat/263487/49)). An ISP with a CCR or CHR at the edge would have to buy something else to run IPv6-only.
 
