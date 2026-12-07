@@ -34,11 +34,13 @@ Requests for IPv4 and IPv6 translation in RouterOS go back to 2010. This timelin
 - **22 Oct 2026.** RouterOS 7.25 adds "ipv6-only-preferred parameter to respect option 108" to the DHCPv4 server ([changelog](https://upgrade.mikrotik.com/routeros/7.25/CHANGELOG)).
 - **2 Nov 2026.** In thread 263487, an ISP that uses MikroTik CPEs says it will open a support ticket for CLAT ([post 42](https://forum.mikrotik.com/t/feature-request-464xlat/263487/42)), and another user notes 15 months without a reply from MikroTik ([page 3](https://forum.mikrotik.com/t/feature-request-464xlat/263487?page=3)).
 - **5 Dec 2026.** An ISP whose network runs on hAP mini and hAP ac CPEs files support ticket SUP-229689 from the [ticket template](../TICKET-TEMPLATE.md), asking for both a CLAT and a PLAT. It posts a screenshot of the ticket in thread 263487 and says colleagues will file tickets too ([post 58](https://forum.mikrotik.com/t/feature-request-464xlat/263487/58), [post 59](https://forum.mikrotik.com/t/feature-request-464xlat/263487/59)).
+- **7 Dec 2026.** MikroTik support answers SUP-229689: "We do not have any plans to add such a feature at the moment, but if more users will request it, we will see how this can be implemented." The ISP posts a screenshot of the answer in thread 263487 ([post 68](https://forum.mikrotik.com/t/feature-request-464xlat/263487/68)).
+- **7 Dec 2026.** A second ISP, with 400 hAP ac and hAP ac tc devices, files SUP-229785 from the ticket template and posts a screenshot of it ([post 74](https://forum.mikrotik.com/t/feature-request-464xlat/263487/74)).
 
-## Status on 6 December 2026
+## Status on 8 December 2026
 
-RouterOS 7.25.2 is the stable release ([changelog](https://upgrade.mikrotik.com/routeros/7.25.2/CHANGELOG)), and 7.26beta8 is the latest beta. Neither has a CLAT, PLAT or DNS64; see [requirements](requirements.md).
+RouterOS 7.25.2 is the stable release ([changelog](https://upgrade.mikrotik.com/routeros/7.25.2/CHANGELOG)), and 7.26rc1 is the latest testing release ([changelog](https://upgrade.mikrotik.com/routeros/7.26rc1/CHANGELOG)). Neither has a CLAT, PLAT or DNS64; see [requirements](requirements.md).
 
 [draft-ietf-v6ops-claton](https://datatracker.ietf.org/doc/draft-ietf-v6ops-claton/) is approved by the IESG and in the RFC Editor queue. It makes RFC 8781 PREF64 a MUST for CE routers that support 464XLAT.
 
-MikroTik staff have not posted in thread 263487.
+MikroTik staff have not posted in thread 263487. MikroTik support's answer to SUP-229689 is quoted above.
