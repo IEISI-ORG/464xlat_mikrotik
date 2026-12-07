@@ -10,7 +10,7 @@ MikroTik reads support tickets at [help.mikrotik.com/servicedesk](https://help.m
 
 Please add these two features to RouterOS.
 
-1. A CLAT (RFC 6877) for CPEs. Behind an IPv6-only WAN, IPv4-only devices get no IPv4 without one. RFC 8585 says a CE router for the retail market MUST support CLAT, and draft-ietf-v6ops-claton, in the RFC Editor queue as a Proposed Standard, specifies how a CLAT behaves. Containers do not run on MIPS or TILE devices. Requirements C1 to C10 and N1 to N6.
+1. A CLAT (RFC 6877) for CPEs. Behind an IPv6-only WAN, IPv4-only devices get no IPv4 without one. RFC 8585 (Informational) says an IPv6 Transition CE Router intended for the retail market MUST support CLAT, and draft-ietf-v6ops-claton, in the RFC Editor queue as a Proposed Standard, specifies how a CLAT behaves. Containers do not run on MIPS or TILE devices. Requirements C1 to C10 and N1 to N6.
 
 2. A PLAT, stateful NAT64 (RFC 6146), for ISP routers and for CPEs with a public IPv4 address. RouterOS already sends PREF64 (7.8) and handles DHCP option 108 (7.25), but it has no PLAT for hosts to use. Requirements P1 to P4. DNS64 (RFC 6147) is optional, with DNSSEC validation before synthesis: requirements D1 to D3.
 

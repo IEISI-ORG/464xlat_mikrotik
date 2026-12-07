@@ -20,7 +20,7 @@ Geoff Huston describes the result. Networks see no clear gain from running dual 
 
 DNS64 alone helps only applications that look up a name and accept an AAAA answer. RFC 6877 names the cases it leaves out, "IPv4 literals or IPv4-only sockets", and gives them to the CLAT ([RFC 6877 s5.2](https://www.rfc-editor.org/rfc/rfc6877.html#section-5.2)).
 
-On a home network those cases are real devices. In the case study behind the figures above, the residual IPv4 included four IPv4-only cameras ([Project IPv6-First](https://medium.com/@terrysweetser_90287/project-ipv6-first-a-case-study-in-achieving-an-80-native-ipv6-soho-network-34cb2912923d)). No DNS change reaches them. A CLAT on the router does, which is why RFC 8585 makes CLAT a MUST for retail CE routers ([requirements C1](requirements.md#clat)).
+On a home network those cases are real devices. In the case study behind the figures above, the residual IPv4 included four IPv4-only cameras ([Project IPv6-First](https://medium.com/@terrysweetser_90287/project-ipv6-first-a-case-study-in-achieving-an-80-native-ipv6-soho-network-34cb2912923d)). No DNS change reaches them. A CLAT on the router does, which is why RFC 8585 (Informational) lists CLAT as a MUST for IPv6 Transition CE Routers sold at retail ([requirements C1](requirements.md#clat)).
 
 ## Hosts have their own CLAT
 

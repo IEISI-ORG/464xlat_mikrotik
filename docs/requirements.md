@@ -21,7 +21,7 @@ Sources:
 
 ## CLAT
 
-RFC 8585 [section 3.2.1](https://www.rfc-editor.org/rfc/rfc8585.html#section-3.2.1) says a CE router for the retail market MUST support CLAT.
+RFC 8585 [section 3.2.1](https://www.rfc-editor.org/rfc/rfc8585.html#section-3.2.1) says an IPv6 Transition CE Router intended for the retail market MUST support CLAT. RFC 8585 is Informational, so its MUSTs bind only a router that claims to meet it. This table uses it as the checklist.
 
 | ID | Requirement | Source | RouterOS 7.25.2 | Evidence |
 |---|---|---|---|---|
