@@ -4,7 +4,7 @@ This table lists what the standards ask of a router that provides IPv4 over an I
 
 RouterOS version: 7.25.2, the stable release as of 6 December 2026.
 
-Method: every RouterOS changelog from 7.1 to 7.26beta8 (308 files, including betas and release candidates; 7.25.2, 7.26beta7 and 7.26beta8 were added on 6 December 2026) was fetched from `upgrade.mikrotik.com/routeros/<version>/CHANGELOG` and searched for NAT64, CLAT, 464XLAT, PREF64, DNS64, DNSSEC, PCP, DS-Lite, MAP-E, MAP-T and option 108. The [MikroTik help pages](https://help.mikrotik.com/docs/display/ROS/RouterOS) for IPv6 Neighbor Discovery, DNS, DHCP and Container were read for the same terms on 8 November 2026.
+Method: every RouterOS changelog from 7.1 to 7.26rc1 (309 files, including betas and release candidates; 7.25.2, 7.26beta7 and 7.26beta8 were added on 6 December 2026, and 7.26rc1 on 8 December 2026) was fetched from `upgrade.mikrotik.com/routeros/<version>/CHANGELOG` and searched for NAT64, CLAT, 464XLAT, PREF64, DNS64, DNSSEC, PCP, DS-Lite, MAP-E, MAP-T and option 108. The one PCP match in 7.26rc1 is the VLAN priority field in a qos-hw entry, which is unrelated to the Port Control Protocol. The [MikroTik help pages](https://help.mikrotik.com/docs/display/ROS/RouterOS) for IPv6 Neighbor Discovery, DNS, DHCP and Container were read for the same terms on 8 November 2026.
 
 Status words:
 

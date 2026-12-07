@@ -6,7 +6,7 @@ Requests for IPv4 and IPv6 translation in RouterOS go back to 2010. This timelin
 
 - **17 Jun 2010.** A user asks for NAT64 and DNS64 ([thread 38531](https://forum.mikrotik.com/t/nat64-and-dns64/38531)). MikroTik staff member janisk replies: "IPv6 does not have NAT as it is in IPv4" ([post 2](https://forum.mikrotik.com/t/nat64-and-dns64/38531/2)). The thread stays open until 2023, with 102 posts.
 - **30 Dec 2010.** MikroTik staff member normis posts an IPv6 roadmap: "the list of features we have planned to complete within the next 6 months, for v5". The list includes DNS64 and NAT64 ([IPv6 TODO](https://forum.mikrotik.com/t/ipv6-todo/43429/1)).
-- **23 Sep 2011.** An update to the same roadmap still lists DNS64 and NAT64 as not done ([post 46](https://forum.mikrotik.com/t/ipv6-todo/43429/46)). Neither appears in any v7 changelog (7.1 to 7.26beta8).
+- **23 Sep 2011.** An update to the same roadmap still lists DNS64 and NAT64 as not done ([post 46](https://forum.mikrotik.com/t/ipv6-todo/43429/46)). Neither appears in any v7 changelog (7.1 to 7.26rc1).
 
 ## 2014 to 2020: repeated requests
 
