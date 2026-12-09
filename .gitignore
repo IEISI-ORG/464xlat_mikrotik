@@ -1,3 +1,9 @@
 plan/
 .superpowers/
 .claude/
+
+# Third-party slide decks: the PDFs, text dumps and rendered slides stay local.
+# Only the README summaries (with source links and checksums) are committed.
+presentation/**/*.pdf
+presentation/**/slides.txt
+presentation/**/slides/
