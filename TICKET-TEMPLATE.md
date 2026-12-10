@@ -8,7 +8,7 @@ MikroTik reads support tickets at [help.mikrotik.com/servicedesk](https://help.m
 
 **Body:**
 
-Please add these two features to RouterOS.
+Please add these two features to RouterOS. If you have to choose an order, the CLAT can come first, but please bring the PLAT to the larger routers, such as the CCR and CHR, soon after.
 
 1. A CLAT (RFC 6877) for CPEs. Behind an IPv6-only WAN, IPv4-only devices get no IPv4 without one. RFC 8585 (Informational) says an IPv6 Transition CE Router intended for the retail market MUST support CLAT, and draft-ietf-v6ops-claton, in the RFC Editor queue as a Proposed Standard, specifies how a CLAT behaves. Containers do not run on MIPS or TILE devices. Requirements C1 to C10 and N1 to N6.
 

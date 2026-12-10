@@ -49,16 +49,27 @@ The CLAT's translation step is stateless ([RFC 6877](https://www.rfc-editor.org/
 
 The PLAT is stateful NAT64 ([RFC 6146](https://www.rfc-editor.org/rfc/rfc6146.html)). It keeps connection state, as RouterOS's NAT44 already does. RouterOS is one operating system from the hEX to the CCR, so one implementation can run on every device, and the hardware sets the scale.
 
+The PLAT carries only the traffic that is still IPv4, and that share keeps falling. Jordi Palet, lead author of RFC 8585, tells operators choosing a NAT64 to expect "Typically only 20% (and going lower)" of traffic to pass through it ([RIPE NCC Open House, 2021, slide 17](https://www.ripe.net/documents/1282/Jordi_Palet_-_464XLAT-for-millions-v3.pdf)). The home network in [Why not dual stack?](#why-not-dual-stack) already sends about 80% of its traffic as native IPv6. A PLAT that translates in software on the router's CPU is enough for that load, and the load shrinks as IPv4 is retired. Hardware offload would add headroom, but the request does not depend on it.
+
+## It is too much engineering
+
+> "Implementing a full, RFC-compliant 464XLAT stack (especially the stateful PLAT side, or trying to offload CLAT without killing performance on smaller RouterBOARD CPUs) is a massive engineering sinkhole for a feature that only exists to prop up legacy garbage."
+> rextended, 7 Dec 2026 ([post 79](https://forum.mikrotik.com/t/feature-request-464xlat/263487/79))
+
+The code already exists as open source. [Jool](https://github.com/NICMx/Jool) is a Linux kernel module with a stateless translator and a stateful NAT64, under GPL v2. [Tayga](https://github.com/apalrd/tayga), the translator behind the container workaround above, is also GPL v2.
+
+Tayga also shows how a PLAT can be built from parts RouterOS already has. It translates statelessly and leaves address sharing to the system's NAT44: "Mapping multiple IPv6 addresses onto a single IPv4 address can be achieved by mapping IPv6 addresses to private IPv4 addresses with TAYGA and then using a stateful NAT44 (such as the iptables(8) MASQUERADE target)" ([tayga.8](https://github.com/apalrd/tayga/blob/main/tayga.8)). The stateless translator is also what a CLAT is: RFC 6877 defines the CLAT as a translator that "complies with [RFC6145]" ([RFC 6877 s2](https://www.rfc-editor.org/rfc/rfc6877.html#section-2)), which [RFC 7915](https://www.rfc-editor.org/rfc/rfc7915.html) has since replaced. RouterOS already has the NAT44. The missing piece is one RFC 7915 translator, and it serves both the CLAT and the PLAT.
+
 ## Why PLAT on RouterOS?
 
 > "But the PLAT can live on other gear, the CLAT can't."
 > Larsa, 2 Nov 2026 ([post 50](https://forum.mikrotik.com/t/feature-request-464xlat/263487/50))
 
-The CLAT is the part only the CPE can provide, and it is the most urgent. A PLAT in RouterOS matters in two places.
+The CLAT is the part only the CPE can provide, and it is the most urgent. If MikroTik has to choose an order, the CLAT can come first. As amorsen put it, "CLAT is what moves boxes" ([post 92](https://forum.mikrotik.com/t/feature-request-464xlat/263487/92)). The PLAT has to follow soon after on the larger devices, and it matters in two places.
 
-The first is the CPE itself. With a PLAT on the CPE and a public IPv4 address on the WAN, anyone could run an IPv6-mostly LAN without waiting for an ISP ([test scenario](test-scenario.md)). RouterOS has no PLAT yet, so this test cannot run today.
+The first is ISPs that already run MikroTik routers. Leaving the PLAT to other gear assumes, in Amm0's words, "that an ISP does not want to use a MikroTik routers, only their CPEs" ([post 49](https://forum.mikrotik.com/t/feature-request-464xlat/263487/49)). An ISP with a CCR or CHR at the edge would have to buy something else to run IPv6-only.
 
-The second is ISPs that already run MikroTik routers. Leaving the PLAT to other gear assumes, in Amm0's words, "that an ISP does not want to use a MikroTik routers, only their CPEs" ([post 49](https://forum.mikrotik.com/t/feature-request-464xlat/263487/49)). An ISP with a CCR or CHR at the edge would have to buy something else to run IPv6-only.
+The second is the CPE itself. With a PLAT on the CPE and a public IPv4 address on the WAN, anyone could run an IPv6-mostly LAN without waiting for an ISP ([test scenario](test-scenario.md)). RouterOS has no PLAT yet, so this test cannot run today.
 
 ## DNS64 is the hard part
 

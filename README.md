@@ -1,6 +1,6 @@
 # 464XLAT for MikroTik RouterOS
 
-I am asking MikroTik to add two features to RouterOS. They have different users and different costs.
+I am asking MikroTik to add two features to RouterOS. They have different users and different costs. If MikroTik has to choose an order, the CLAT can come first, but the PLAT has to follow soon after on the larger routers ISPs run, such as the CCR and CHR.
 
 ## 1. A CLAT on CPEs
 
@@ -10,7 +10,7 @@ Behind an IPv6-only WAN, IPv4-only devices get no IPv4 unless the router transla
 
 ## 2. A PLAT (stateful NAT64)
 
-A PLAT is the bigger job: it keeps state, and at ISP scale it is a CGNAT. An ISP with a CCR or CHR at the edge has to buy other equipment to go IPv6-only without one. On a CPE with a public IPv4 address, the same feature serves one LAN and lets anyone run IPv6-mostly before their ISP deploys a PLAT ([test scenario](docs/test-scenario.md)).
+A PLAT is the bigger job: it keeps state, and at ISP scale it is a CGNAT. It carries only the traffic that is still IPv4, a share that keeps falling, so translation in software on the router's CPU is enough ([will it scale?](docs/objections.md#will-it-scale)). An ISP with a CCR or CHR at the edge has to buy other equipment to go IPv6-only without one. On a CPE with a public IPv4 address, the same feature serves one LAN and lets anyone run IPv6-mostly before their ISP deploys a PLAT ([test scenario](docs/test-scenario.md)).
 
 RouterOS already tells hosts about a PLAT, with PREF64 since 7.8 and DHCP option 108 since 7.25, but it has no PLAT to point them at. Hosts with their own CLAT, including [Windows 11 since October 2026](https://redmondmag.com/blogs/redmond-dispatch/2026/10/microsoft-makes-windows-clat-generally-available.aspx), can then drop IPv4.
 
