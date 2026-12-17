@@ -14,7 +14,7 @@ Please add these two features to RouterOS. If you have to choose an order, the C
 
 2. A PLAT, stateful NAT64 (RFC 6146), for ISP routers. It would also be nice to have on CPEs with a public IPv4 address, as a proof of concept: anyone with such an address could then test it without waiting for their ISP. RouterOS already sends PREF64 (7.8) and handles DHCP option 108 (7.25), but it has no PLAT for hosts to use. Requirements P1 to P4. DNS64 (RFC 6147) is optional, with DNSSEC validation before synthesis: requirements D1 to D3.
 
-The requirements and their status in RouterOS 7.25.2 are listed here:
+The requirements and their status in RouterOS 7.25.3 are listed here:
 https://github.com/IEISI-ORG/464xlat_mikrotik/blob/main/docs/requirements.md
 
 My network:
