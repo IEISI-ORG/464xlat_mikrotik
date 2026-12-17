@@ -6,7 +6,7 @@ Requests for IPv4 and IPv6 translation in RouterOS go back to 2010. This timelin
 
 - **17 Jun 2010.** A user asks for NAT64 and DNS64 ([thread 38531](https://forum.mikrotik.com/t/nat64-and-dns64/38531)). MikroTik staff member janisk replies: "IPv6 does not have NAT as it is in IPv4" ([post 2](https://forum.mikrotik.com/t/nat64-and-dns64/38531/2)). The thread stays open until 2023, with 102 posts.
 - **30 Dec 2010.** MikroTik staff member normis posts an IPv6 roadmap: "the list of features we have planned to complete within the next 6 months, for v5". The list includes DNS64 and NAT64 ([IPv6 TODO](https://forum.mikrotik.com/t/ipv6-todo/43429/1)).
-- **23 Sep 2011.** An update to the same roadmap still lists DNS64 and NAT64 as not done ([post 46](https://forum.mikrotik.com/t/ipv6-todo/43429/46)). Neither appears in any v7 changelog (7.1 to 7.26rc1).
+- **23 Sep 2011.** An update to the same roadmap still lists DNS64 and NAT64 as not done ([post 46](https://forum.mikrotik.com/t/ipv6-todo/43429/46)). Neither appears in any v7 changelog (7.1 to 7.26rc2).
 
 ## 2014 to 2020: repeated requests
 
@@ -37,9 +37,9 @@ Requests for IPv4 and IPv6 translation in RouterOS go back to 2010. This timelin
 - **7 Dec 2026.** MikroTik support answers SUP-229689: "We do not have any plans to add such a feature at the moment, but if more users will request it, we will see how this can be implemented." The ISP posts a screenshot of the answer in thread 263487 ([post 68](https://forum.mikrotik.com/t/feature-request-464xlat/263487/68)).
 - **7 Dec 2026.** A second ISP, with 400 hAP ac and hAP ac tc devices, files SUP-229785 from the ticket template and posts a screenshot of it ([post 74](https://forum.mikrotik.com/t/feature-request-464xlat/263487/74)).
 
-## Status on 8 December 2026
+## Status on 17 December 2026
 
-RouterOS 7.25.2 is the stable release ([changelog](https://upgrade.mikrotik.com/routeros/7.25.2/CHANGELOG)), and 7.26rc1 is the latest testing release ([changelog](https://upgrade.mikrotik.com/routeros/7.26rc1/CHANGELOG)). Neither has a CLAT, PLAT or DNS64; see [requirements](requirements.md).
+RouterOS 7.25.3 is the stable release ([changelog](https://upgrade.mikrotik.com/routeros/7.25.3/CHANGELOG)), and 7.26rc2 is the latest testing release ([changelog](https://upgrade.mikrotik.com/routeros/7.26rc2/CHANGELOG)). Neither has a CLAT, PLAT or DNS64; see [requirements](requirements.md).
 
 [draft-ietf-v6ops-claton](https://datatracker.ietf.org/doc/draft-ietf-v6ops-claton/) is approved by the IESG and in the RFC Editor queue. It makes RFC 8781 PREF64 a MUST for CE routers that support 464XLAT.
 
